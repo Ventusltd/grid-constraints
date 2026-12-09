@@ -8,8 +8,8 @@
   "candidate_metadata_endpoint": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraints-real-time-meter-readings",
   "candidate_records_endpoint": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraints-real-time-meter-readings/records",
   "catalogue_reachable": true,
-  "api_access": "unverified",
-  "redistribution_licence": null,
+  "api_access": "authenticated access required; owner confirms account; no credentials supplied or requested in chat",
+  "redistribution_licence": "CC BY 4.0 (publisher catalogue; exclude restricted fields and verify record-level scope before redistribution)",
   "schema_fields": null,
   "observed_record_count": null,
   "snapshot_sha256": null,
@@ -17,8 +17,25 @@
   "colab_access": "unverified",
   "public_data_ready": false,
   "notes": [
-    "Catalogue page reachable; no records retrieved. Local DNS prevented direct requests.",
-    "Do not infer units, cadence, thresholds or available capacity. Do not publish data without verified redistribution rights.",
-    "Pipeline News V9.78 reference frozen; reuse price cartridge and V6 graph architecture in a new candidate only."
-  ]
+    "No sample records or exact schema verified; keep record count and hash null.",
+    "Use a repository Actions secret for authenticated acquisition; never expose API key or restricted DER names in browser, logs or public commits.",
+    "Notebook linked by publisher, contents not verified.",
+    "Pipeline News V9.78 reference frozen."
+  ],
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "terms_url": "https://ukpowernetworks.opendatasoft.com/terms/terms-and-conditions/",
+  "documentation_url": "https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-constraints-real-time-meter-readings/information/",
+  "official_python_client": "https://github.com/UKPN-DSO/ukpyn",
+  "documented_refresh": "approximately every minute; actual capture cadence unverified",
+  "documented_fields": [
+    "timestamp",
+    "constraint identifier",
+    "measured current (A)",
+    "trim limit",
+    "release limit",
+    "breach status",
+    "constraint description",
+    "DER name (restricted; exclude from public output)"
+  ],
+  "credential_environment_variable": "UKPN_API_KEY"
 }
