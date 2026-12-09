@@ -1,0 +1,7 @@
+GC-50 Turn 06: typed canonical contract
+
+This introduces a machine-readable schema and immutable Python observations with UTC timestamps, exact Decimal values, unmodified external identifiers and per-row provenance. It reads only the two projected, licensed datasets; no network access or output data mutation. Candidate keys are empirical, not globally enforced uniqueness. Revisions and duplicates are preserved at this stage. Unknown enums fail closed for review; quarantine and deterministic conflict resolution belong to Turn 07. No inferred electrical capacity, clipping, event-level energy sums or historical meter interpolation.
+
+Run python3 -m unittest discover -s tests -p test_ukpn_canonical.py -v and python3 scripts/ukpn_canonical.py. Full-snapshot assertions use the pinned Turn 05 profile as an oracle. The source profile remains unchanged. No Parquet or publication is claimed.
+
+Neural: https://github.com/Ventusltd/neural-link-between-agents/issues/138

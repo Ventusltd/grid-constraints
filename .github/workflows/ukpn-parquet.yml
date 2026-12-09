@@ -1,0 +1,43 @@
+name: GC-50 Turn 09 Parquet readback
+on:
+  push:
+    branches: [engineering/gc50-source-acquisition]
+    paths:
+      - 'scripts/ukpn_parquet.py'
+      - '.github/workflows/ukpn-parquet.yml'
+permissions:
+  contents: write
+jobs:
+  parquet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned data tooling
+        run: pip install pyarrow==20.0.0 duckdb==1.3.2 pytz==2025.2
+      - name: Verify inherited source and failure gates
+        run: |
+          python3 scripts/ukpn_profile.py --check
+          python3 -m unittest discover -s tests -p 'test_ukpn_*.py' -v
+      - name: Write and independently query all partitions twice
+        run: |
+          set -euo pipefail
+          python3 scripts/ukpn_parquet.py --out "$RUNNER_TEMP/gc50-parquet-a"
+          python3 scripts/ukpn_parquet.py --out "$RUNNER_TEMP/gc50-parquet-b"
+          diff -r "$RUNNER_TEMP/gc50-parquet-a" "$RUNNER_TEMP/gc50-parquet-b"
+          cat "$RUNNER_TEMP/gc50-parquet-a/manifest.json"
+      - name: Commit immutable verified outputs only on engineering branch
+        run: |
+          set -euo pipefail
+          dest=data/ukpn/parquet/20261209T132432Z
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          cp -r "$RUNNER_TEMP/gc50-parquet-a" "$dest"
+          git add -- "$dest"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'GC-50 Turn 09: verified immutable UKPN Parquet partitions'
+          git push origin HEAD:engineering/gc50-source-acquisition

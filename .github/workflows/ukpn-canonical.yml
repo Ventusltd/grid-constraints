@@ -1,0 +1,23 @@
+name: GC-50 Turn 06 canonical model
+on:
+  push:
+    branches: [engineering/gc50-source-acquisition]
+    paths:
+      - 'schemas/gc50-canonical-v1.json'
+      - 'scripts/ukpn_canonical.py'
+      - 'tests/test_ukpn_canonical.py'
+      - '.github/workflows/ukpn-canonical.yml'
+permissions:
+  contents: read
+jobs:
+  canonical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify inherited profile unchanged
+        run: python3 scripts/ukpn_profile.py --check
+      - name: Canonical tests including all source records
+        run: python3 -m unittest discover -s tests -p test_ukpn_canonical.py -v
+      - name: Print public-safe typed audit
+        run: python3 scripts/ukpn_canonical.py

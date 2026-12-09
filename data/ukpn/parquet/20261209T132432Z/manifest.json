@@ -1,0 +1,399 @@
+{
+  "attribution": "UK Power Networks; projected, typed, normalised and partitioned by GlobalGrid2050",
+  "coverage": "UKPN only; single meter timestamp; historical breach rows, not unique events or complete historical coverage",
+  "decimal_contract": "DECIMAL(38,24), exact Arrow and DuckDB equality required; out-of-range precision fails closed",
+  "dispositions": {
+    "accepted": 42239,
+    "conflict": 0,
+    "duplicate": 0,
+    "invalid": 0
+  },
+  "key_scope": "observed candidate keys in this immutable snapshot, not universal identity",
+  "licence": "CC BY 4.0",
+  "parquet_bytes": 3021623,
+  "partitions": [
+    {
+      "bytes": 384543,
+      "dataset": "ukpn-constraint-breaches-history",
+      "distinct_keys": 5388,
+      "key": [
+        "operator",
+        "constraint_id",
+        "event_id"
+      ],
+      "max_utc": "2023-12-24T19:57:09+00:00",
+      "min_utc": "2023-01-01T01:11:01+00:00",
+      "null_keys": 0,
+      "path": "history/2023.parquet",
+      "period": "2023",
+      "rows": 5388,
+      "schema": [
+        [
+          "operator",
+          "string"
+        ],
+        [
+          "dataset",
+          "string"
+        ],
+        [
+          "snapshot_id",
+          "string"
+        ],
+        [
+          "captured_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "source_sha256",
+          "string"
+        ],
+        [
+          "source_row_ordinal",
+          "int64"
+        ],
+        [
+          "payload_sha256",
+          "string"
+        ],
+        [
+          "start_time_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "end_time_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "duration_hours",
+          "decimal128(38, 24)"
+        ],
+        [
+          "total_der_access_reduction_kwh",
+          "decimal128(38, 24)"
+        ],
+        [
+          "event_id",
+          "string"
+        ],
+        [
+          "constraint_id",
+          "string"
+        ],
+        [
+          "constraint_voltage_kv",
+          "decimal128(38, 24)"
+        ]
+      ],
+      "sha256": "d6222bb3bd86a9ee33c9ca6dd859a2d4ebf0d18cb6cc0a88722caf8c64f8c68d"
+    },
+    {
+      "bytes": 198535,
+      "dataset": "ukpn-constraint-breaches-history",
+      "distinct_keys": 2656,
+      "key": [
+        "operator",
+        "constraint_id",
+        "event_id"
+      ],
+      "max_utc": "2024-12-06T06:34:47+00:00",
+      "min_utc": "2024-01-02T16:06:22+00:00",
+      "null_keys": 0,
+      "path": "history/2024.parquet",
+      "period": "2024",
+      "rows": 2656,
+      "schema": [
+        [
+          "operator",
+          "string"
+        ],
+        [
+          "dataset",
+          "string"
+        ],
+        [
+          "snapshot_id",
+          "string"
+        ],
+        [
+          "captured_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "source_sha256",
+          "string"
+        ],
+        [
+          "source_row_ordinal",
+          "int64"
+        ],
+        [
+          "payload_sha256",
+          "string"
+        ],
+        [
+          "start_time_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "end_time_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "duration_hours",
+          "decimal128(38, 24)"
+        ],
+        [
+          "total_der_access_reduction_kwh",
+          "decimal128(38, 24)"
+        ],
+        [
+          "event_id",
+          "string"
+        ],
+        [
+          "constraint_id",
+          "string"
+        ],
+        [
+          "constraint_voltage_kv",
+          "decimal128(38, 24)"
+        ]
+      ],
+      "sha256": "2c0ff33e433805df2009af57a1f42ee77c2edd68b83857c7f6913f05565aa3bf"
+    },
+    {
+      "bytes": 1045673,
+      "dataset": "ukpn-constraint-breaches-history",
+      "distinct_keys": 14714,
+      "key": [
+        "operator",
+        "constraint_id",
+        "event_id"
+      ],
+      "max_utc": "2025-12-25T12:59:28+00:00",
+      "min_utc": "2025-02-20T14:36:21+00:00",
+      "null_keys": 0,
+      "path": "history/2025.parquet",
+      "period": "2025",
+      "rows": 14714,
+      "schema": [
+        [
+          "operator",
+          "string"
+        ],
+        [
+          "dataset",
+          "string"
+        ],
+        [
+          "snapshot_id",
+          "string"
+        ],
+        [
+          "captured_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "source_sha256",
+          "string"
+        ],
+        [
+          "source_row_ordinal",
+          "int64"
+        ],
+        [
+          "payload_sha256",
+          "string"
+        ],
+        [
+          "start_time_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "end_time_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "duration_hours",
+          "decimal128(38, 24)"
+        ],
+        [
+          "total_der_access_reduction_kwh",
+          "decimal128(38, 24)"
+        ],
+        [
+          "event_id",
+          "string"
+        ],
+        [
+          "constraint_id",
+          "string"
+        ],
+        [
+          "constraint_voltage_kv",
+          "decimal128(38, 24)"
+        ]
+      ],
+      "sha256": "46c56d01bfecb2f2254065fcdabf3017e3e2e343cb3236ec3101b96efb975d6d"
+    },
+    {
+      "bytes": 1368802,
+      "dataset": "ukpn-constraint-breaches-history",
+      "distinct_keys": 19223,
+      "key": [
+        "operator",
+        "constraint_id",
+        "event_id"
+      ],
+      "max_utc": "2026-11-30T14:46:34+00:00",
+      "min_utc": "2026-01-07T16:37:36+00:00",
+      "null_keys": 0,
+      "path": "history/2026.parquet",
+      "period": "2026",
+      "rows": 19223,
+      "schema": [
+        [
+          "operator",
+          "string"
+        ],
+        [
+          "dataset",
+          "string"
+        ],
+        [
+          "snapshot_id",
+          "string"
+        ],
+        [
+          "captured_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "source_sha256",
+          "string"
+        ],
+        [
+          "source_row_ordinal",
+          "int64"
+        ],
+        [
+          "payload_sha256",
+          "string"
+        ],
+        [
+          "start_time_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "end_time_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "duration_hours",
+          "decimal128(38, 24)"
+        ],
+        [
+          "total_der_access_reduction_kwh",
+          "decimal128(38, 24)"
+        ],
+        [
+          "event_id",
+          "string"
+        ],
+        [
+          "constraint_id",
+          "string"
+        ],
+        [
+          "constraint_voltage_kv",
+          "decimal128(38, 24)"
+        ]
+      ],
+      "sha256": "0225a422c5297560e4c5f76afed5ebb732d069b6343a0d9705b70a96ae37c4db"
+    },
+    {
+      "bytes": 24070,
+      "dataset": "ukpn-constraints-real-time-meter-readings",
+      "distinct_keys": 258,
+      "key": [
+        "operator",
+        "constraint_id",
+        "timestamp"
+      ],
+      "max_utc": "2026-12-09T13:23:00+00:00",
+      "min_utc": "2026-12-09T13:23:00+00:00",
+      "null_keys": 0,
+      "path": "meter/2026-12-09.parquet",
+      "period": "2026-12-09",
+      "rows": 258,
+      "schema": [
+        [
+          "operator",
+          "string"
+        ],
+        [
+          "dataset",
+          "string"
+        ],
+        [
+          "snapshot_id",
+          "string"
+        ],
+        [
+          "captured_utc",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "source_sha256",
+          "string"
+        ],
+        [
+          "source_row_ordinal",
+          "int64"
+        ],
+        [
+          "payload_sha256",
+          "string"
+        ],
+        [
+          "timestamp",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "constraint_id",
+          "string"
+        ],
+        [
+          "present_amps_value",
+          "decimal128(38, 24)"
+        ],
+        [
+          "trim_amps",
+          "decimal128(38, 24)"
+        ],
+        [
+          "release_limit_amps",
+          "decimal128(38, 24)"
+        ],
+        [
+          "breach_flag",
+          "string"
+        ],
+        [
+          "utilisation_percentage",
+          "decimal128(38, 24)"
+        ]
+      ],
+      "sha256": "6be1e59916d8969b63ef95d55c3bee410f1b5fee71682a44daa1d67c1d715fc8"
+    }
+  ],
+  "rows": 42239,
+  "schema": "gc50.parquet.v1",
+  "source_manifest_sha256": "451a59401b56a5db249d7eb80a87169b06a1aa2e6af4fc948749307761937d03",
+  "source_snapshot": "20261209T132432Z",
+  "tools": {
+    "duckdb": "1.3.2",
+    "pyarrow": "20.0.0"
+  }
+}

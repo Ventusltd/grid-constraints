@@ -1,0 +1,2 @@
+GC-50 Turn 08
+Bound compressed input, declared and actual expanded CSV, per-dataset declared rows, aggregate rows and staged output. The limits are conservative engineering defaults for the current 42,239-row corpus, not a promise of whole-year minute-series processing; partitioned streaming is future work. No failure path advances a published pointer. Verify schema, rights, path, missing dataset, malformed rows, hashes, limits and count mismatch; run inherited tests unchanged.
