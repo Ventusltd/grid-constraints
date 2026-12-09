@@ -20,6 +20,10 @@ import tempfile
 import ukpn_canonical as c
 
 VERSION = "gc50.normalised.v1"
+MAX_PACKED = 90_000_000
+MAX_CSV = 64_000_000
+MAX_ROWS = 250_000
+MAX_OUTPUT = 160_000_000
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -88,10 +92,16 @@ def read_projected(path):
         c.require(entry["fields"] == names and entry["path"] == dataset + ".csv.gz",
                   "manifest projection mismatch")
         c.require(entry["licence"] == c.SCHEMA["licence_url"], "licence mismatch")
-        packed = (path / entry["path"]).read_bytes()
+        source = path / entry["path"]
+        c.require(0 < source.stat().st_size <= MAX_PACKED, "compressed input exceeds bound")
+        c.require(0 < entry["csv_bytes"] <= MAX_CSV, "declared CSV exceeds bound")
+        c.require(0 < entry["rows"] <= MAX_ROWS, "declared row count exceeds bound")
+        packed = source.read_bytes()
         c.require(len(packed) == entry["stored_bytes"] and digest(packed) == entry["sha256"],
                   "snapshot integrity mismatch")
-        raw = gzip.decompress(packed)
+        with gzip.GzipFile(fileobj=io.BytesIO(packed)) as stream:
+            raw = stream.read(MAX_CSV + 1)
+        c.require(len(raw) <= MAX_CSV, "expanded CSV exceeds bound")
         c.require(len(raw) == entry["csv_bytes"], "CSV size mismatch")
         reader = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""), strict=True)
         c.require(reader.fieldnames == names, "CSV header mismatch")
@@ -116,6 +126,7 @@ def reconcile(records):
     for provenance, raw in records:
         identity = row_identity(provenance)
         c.require(identity not in seen, "duplicate source-row provenance")
+        c.require(len(seen) < MAX_ROWS, "aggregate row count exceeds bound")
         seen.add(identity)
         counts[provenance.dataset] += 1
         try:
@@ -164,6 +175,7 @@ def stage(paths, destination):
     accepted, ledger, receipt = reconcile(
         pair for path in sorted(paths, key=str) for pair in read_projected(path))
     output = {"accepted.jsonl":jsonl(accepted),"dispositions.jsonl":jsonl(ledger)}
+    c.require(sum(map(len, output.values())) <= MAX_OUTPUT, "staged output exceeds bound")
     receipt["files"] = {name:{"bytes":len(data),"sha256":digest(data)}
                         for name,data in sorted(output.items())}
     output["receipt.json"] = (canonical_json(receipt)+"\n").encode("utf-8")
