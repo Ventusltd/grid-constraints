@@ -1,0 +1,125 @@
+{
+  "schema": "gc50.canonical-observation.v1",
+  "operator": "UKPN",
+  "source_licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "policy": "Strict projected input; no imputation, clipping, deduplication or event-level energy aggregation. Unknown values fail validation pending review. Source keys are observed candidates, not universal guarantees.",
+  "provenance": {
+    "operator": "string",
+    "dataset": "string",
+    "snapshot_id": "string",
+    "captured_utc": "timestamp[UTC]",
+    "source_sha256": "hex64",
+    "source_row_ordinal": "integer, one-based data row"
+  },
+  "datasets": {
+    "ukpn-constraints-real-time-meter-readings": {
+      "grain": "constraint observation at source timestamp",
+      "candidate_key": [
+        "constraint_id",
+        "timestamp"
+      ],
+      "fields": [
+        [
+          "timestamp",
+          "timestamp[UTC]",
+          null
+        ],
+        [
+          "constraint_id",
+          "string",
+          null
+        ],
+        [
+          "present_amps_value",
+          "decimal",
+          "A"
+        ],
+        [
+          "trim_amps",
+          "decimal",
+          "A"
+        ],
+        [
+          "release_limit_amps",
+          "decimal",
+          "A"
+        ],
+        [
+          "breach_flag",
+          "string",
+          null
+        ],
+        [
+          "utilisation_percentage",
+          "decimal",
+          "percent"
+        ]
+      ],
+      "observed_enums": {
+        "breach_flag": [
+          "N",
+          "Y"
+        ]
+      },
+      "notes": "Signed values and percentages above 100 retained. One capture is not a time series."
+    },
+    "ukpn-constraint-breaches-history": {
+      "grain": "constraint-level breach record",
+      "candidate_key": [
+        "constraint_id",
+        "event_id"
+      ],
+      "alternate_observed_key": [
+        "constraint_id",
+        "start_time_utc",
+        "end_time_utc"
+      ],
+      "fields": [
+        [
+          "start_time_utc",
+          "timestamp[UTC]",
+          null
+        ],
+        [
+          "end_time_utc",
+          "timestamp[UTC]",
+          null
+        ],
+        [
+          "duration_hours",
+          "decimal",
+          "h"
+        ],
+        [
+          "total_der_access_reduction_kwh",
+          "decimal",
+          "kWh"
+        ],
+        [
+          "event_id",
+          "string",
+          null
+        ],
+        [
+          "constraint_id",
+          "string",
+          null
+        ],
+        [
+          "constraint_voltage_kv",
+          "decimal",
+          "kV"
+        ]
+      ],
+      "observed_enums": {
+        "constraint_voltage_kv": [
+          "11",
+          "33",
+          "132"
+        ]
+      },
+      "notes": "Event IDs can repeat across constraints. No unique-energy aggregation."
+    }
+  }
+}
