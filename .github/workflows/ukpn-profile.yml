@@ -1,0 +1,29 @@
+name: UKPN source profile
+on:
+  push:
+    branches: [engineering/gc50-source-acquisition]
+    paths: ['scripts/ukpn_profile.py', '.github/workflows/ukpn-profile.yml']
+permissions:
+  contents: write
+concurrency:
+  group: gc50-profile
+  cancel-in-progress: false
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify data and profile all records
+        run: python3 scripts/ukpn_profile.py
+      - name: Verify deterministic report
+        run: python3 scripts/ukpn_profile.py --check
+      - name: Commit verified profile only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- reports/ukpn/20261209T132432Z-profile.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "GC-50 Turn 05: verified UKPN source profile"
+          git push origin HEAD:engineering/gc50-source-acquisition
