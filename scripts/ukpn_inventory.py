@@ -21,7 +21,7 @@ DATASETS = (
     "ukpn-curtailment-events-site-specific",
 )
 MAX_BYTES = 512 * 1024 * 1024
-KEY = os.environ.get("UKPN_API_KEY", "")
+KEY = os.environ.get("UKPN_API_KEY", "").strip()
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
@@ -87,11 +87,29 @@ def measure_export(dataset):
                 raise ValueError("empty export")
             count = sum(1 for row in rows if row)
     return {"status":"measured_not_published","csv_bytes":size,"csv_rows":count,"sha256":digest.hexdigest()}
+def auth_diagnostic():
+    # Public catalogue control distinguishes invalid credentials from dataset access.
+    base = BASE.rstrip("/")
+    target = base + "?limit=1"
+    def probe(auth):
+        headers = {"Accept": "application/json", "User-Agent": "GlobalGrid2050-GC50/1.0"}
+        if auth:
+            headers["Authorization"] = "Apikey " + KEY
+        try:
+            with OPENER.open(urllib.request.Request(target, headers=headers), timeout=30) as response:
+                return {"http_status": response.status}
+        except urllib.error.HTTPError as e:
+            return {"http_status": e.code}
+        except Exception as e:
+            return {"status": type(e).__name__}
+    return {"catalogue_anonymous": probe(False), "catalogue_authenticated": probe(True)}
 def main():
     if not KEY:
         print("UKPN_API_KEY missing")
         return 2
     receipt = {"schema":"gc50.acquisition-receipt.v1","utc":dt.datetime.now(dt.timezone.utc).isoformat(),"datasets":[]}
+    receipt["authentication_control"] = auth_diagnostic()
+    print(json.dumps({"authentication_control": receipt["authentication_control"]}), flush=True)
     for dataset in DATASETS:
         entry = {"id":dataset}
         try:
