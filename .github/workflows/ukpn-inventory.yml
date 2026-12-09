@@ -1,0 +1,31 @@
+name: UKPN authenticated inventory
+on:
+  push:
+    branches: [engineering/gc50-source-acquisition]
+    paths: ['scripts/ukpn_inventory.py', '.github/workflows/ukpn-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gc50-inventory
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire source counts and measure authorised exports
+        env:
+          UKPN_API_KEY: ${{ secrets.UKPN_API_KEY }}
+        run: python3 scripts/ukpn_inventory.py
+      - name: Preserve public-safe evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ukpn-inventory-receipt
+          path: receipts/ukpn-inventory.json
+          if-no-files-found: warn
+          retention-days: 30
