@@ -1,0 +1,67 @@
+{
+  "schema": "gc50.catalogue-discovery.v1",
+  "coordination": "https://github.com/Ventusltd/neural-link-between-agents/issues/138",
+  "api_documentation": "https://help.opendatasoft.com/apis/ods-explore-v2/explore_v2.1.html",
+  "authentication": {
+    "header": "Authorization: Apikey <secret>",
+    "environment_variable": "UKPN_API_KEY",
+    "account_page": "https://ukpowernetworks.opendatasoft.com/account/",
+    "never_public": true
+  },
+  "datasets": [
+    {
+      "id": "ukpn-constraints-real-time-meter-readings",
+      "meaning": "meter readings",
+      "scope": "primary",
+      "catalogue": "https://ukpowernetworks.opendatasoft.com/explore/assets/ukpn-constraints-real-time-meter-readings/",
+      "metadata": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraints-real-time-meter-readings",
+      "records": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraints-real-time-meter-readings/records",
+      "export_csv": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraints-real-time-meter-readings/exports/csv",
+      "endpoint_status": "not authenticated or verified",
+      "record_count": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "ukpn-constraint-breaches-history",
+      "meaning": "historical constraint events",
+      "scope": "primary",
+      "catalogue": "https://ukpowernetworks.opendatasoft.com/explore/assets/ukpn-constraint-breaches-history/",
+      "metadata": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraint-breaches-history",
+      "records": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraint-breaches-history/records",
+      "export_csv": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraint-breaches-history/exports/csv",
+      "endpoint_status": "not authenticated or verified",
+      "record_count": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "ukpn-real-time-curtailment-data",
+      "meaning": "related live curtailment",
+      "scope": "pending access and licence verification",
+      "catalogue": "https://ukpowernetworks.opendatasoft.com/explore/assets/ukpn-real-time-curtailment-data/",
+      "metadata": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-real-time-curtailment-data",
+      "records": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-real-time-curtailment-data/records",
+      "export_csv": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-real-time-curtailment-data/exports/csv",
+      "endpoint_status": "not authenticated or verified",
+      "record_count": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "ukpn-curtailment-events-site-specific",
+      "meaning": "site-specific curtailment history",
+      "scope": "restricted review; no public export until approved",
+      "catalogue": "https://ukpowernetworks.opendatasoft.com/explore/assets/ukpn-curtailment-events-site-specific/",
+      "metadata": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-curtailment-events-site-specific",
+      "records": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-curtailment-events-site-specific/records",
+      "export_csv": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-curtailment-events-site-specific/exports/csv",
+      "endpoint_status": "not authenticated or verified",
+      "record_count": null,
+      "redistribution_approved": false
+    }
+  ],
+  "capture_policy": {
+    "initial": "Verify metadata, access rights, licence, schema and permitted fields before any export. Use bulk export for available historical records only when permitted.",
+    "live": "Measure source timestamp and refresh behavior; retain permitted snapshots for future historical charts; do not claim continuous one-minute capture without proof.",
+    "privacy": "No restricted customer or DER identifiers or privileged data; never upload unreviewed authenticated payloads to public repositories or artifacts.",
+    "failure": "No bypass, no fabricated data, no secret in URLs or logs."
+  }
+}
