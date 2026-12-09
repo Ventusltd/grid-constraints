@@ -1,0 +1,65 @@
+{
+  "schema": "gc50.projected-snapshot.v1",
+  "captured_utc": "2026-12-09T13:24:32.691941+00:00",
+  "datasets": [
+    {
+      "dataset": "ukpn-constraints-real-time-meter-readings",
+      "source": "https://ukpowernetworks.opendatasoft.com/explore/assets/ukpn-constraints-real-time-meter-readings/",
+      "attribution": "UK Power Networks, CC BY 4.0; field-projected CSV, compressed by GlobalGrid2050",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "fields": [
+        "timestamp",
+        "constraint_id",
+        "present_amps_value",
+        "trim_amps",
+        "release_limit_amps",
+        "breach_flag",
+        "utilisation_percentage"
+      ],
+      "omitted_fields": [
+        "constraint_description",
+        "der_name"
+      ],
+      "rows": 258,
+      "source_count_before": 258,
+      "source_count_after": 258,
+      "download_bytes": 21122,
+      "csv_bytes": 20860,
+      "stored_bytes": 4222,
+      "sha256": "ee9aecd8f5dc4e0a4f86009c4d71cae9acea4a30af88d5a1d041ca34c6fc65fd",
+      "path": "ukpn-constraints-real-time-meter-readings.csv.gz"
+    },
+    {
+      "dataset": "ukpn-constraint-breaches-history",
+      "source": "https://ukpowernetworks.opendatasoft.com/explore/assets/ukpn-constraint-breaches-history/",
+      "attribution": "UK Power Networks, CC BY 4.0; field-projected CSV, compressed by GlobalGrid2050",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "fields": [
+        "start_time_utc",
+        "end_time_utc",
+        "duration_hours",
+        "total_der_access_reduction_kwh",
+        "event_id",
+        "constraint_id",
+        "constraint_voltage_kv"
+      ],
+      "omitted_fields": [
+        "constraint_description",
+        "end_time_local",
+        "scheme",
+        "start_time_local"
+      ],
+      "rows": 41981,
+      "source_count_before": 41981,
+      "source_count_after": 41981,
+      "download_bytes": 5571442,
+      "csv_bytes": 5529457,
+      "stored_bytes": 1084018,
+      "sha256": "f18eba01526c86e125f7afc1a420cc4035864704da0c428efcae2f18773633c9",
+      "path": "ukpn-constraint-breaches-history.csv.gz"
+    }
+  ],
+  "rows": 42239,
+  "stored_bytes": 1088240,
+  "notes": "Live feed is a snapshot, not an established minute-by-minute historical archive. Customer names and unreviewed free-text fields omitted. Site-specific data held pending public_flag semantics and redistribution review."
+}
