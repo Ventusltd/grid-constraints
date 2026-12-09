@@ -1,0 +1,24 @@
+{
+  "schema": "globalgrid2050.source-registration.v1",
+  "programme": "GC-50",
+  "coordination": "https://github.com/Ventusltd/neural-link-between-agents/issues/138",
+  "publisher": "UK Power Networks",
+  "dataset_id": "ukpn-constraints-real-time-meter-readings",
+  "catalogue_url": "https://ukpowernetworks.opendatasoft.com/explore/assets/ukpn-constraints-real-time-meter-readings/",
+  "candidate_metadata_endpoint": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraints-real-time-meter-readings",
+  "candidate_records_endpoint": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-constraints-real-time-meter-readings/records",
+  "catalogue_reachable": true,
+  "api_access": "unverified",
+  "redistribution_licence": null,
+  "schema_fields": null,
+  "observed_record_count": null,
+  "snapshot_sha256": null,
+  "source_capture_utc": null,
+  "colab_access": "unverified",
+  "public_data_ready": false,
+  "notes": [
+    "Catalogue page reachable; no records retrieved. Local DNS prevented direct requests.",
+    "Do not infer units, cadence, thresholds or available capacity. Do not publish data without verified redistribution rights.",
+    "Pipeline News V9.78 reference frozen; reuse price cartridge and V6 graph architecture in a new candidate only."
+  ]
+}
