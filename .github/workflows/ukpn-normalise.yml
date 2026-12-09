@@ -1,0 +1,27 @@
+name: GC-50 Turn 07 normalisation
+on:
+  push:
+    branches: [engineering/gc50-source-acquisition]
+    paths:
+      - 'scripts/ukpn_normalise.py'
+      - 'tests/test_ukpn_normalise.py'
+      - '.github/workflows/ukpn-normalise.yml'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify inherited profile
+        run: python3 scripts/ukpn_profile.py --check
+      - name: Run inherited and new tests
+        run: python3 -m unittest discover -s tests -p 'test_ukpn_*.py' -v
+      - name: Stage actual records twice and verify exact bytes
+        run: |
+          set -euo pipefail
+          python3 scripts/ukpn_normalise.py --out "$RUNNER_TEMP/gc50-first"
+          python3 scripts/ukpn_normalise.py --out "$RUNNER_TEMP/gc50-second"
+          diff -r "$RUNNER_TEMP/gc50-first" "$RUNNER_TEMP/gc50-second"
+          cat "$RUNNER_TEMP/gc50-first/receipt.json"
