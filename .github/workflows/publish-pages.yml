@@ -1,0 +1,72 @@
+name: Publish verified Grid Constraints Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', '.github/workflows/publish-pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: grid-constraints-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate approved dashboard and stage only public HTML
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,re,urllib.request
+          html=open('index.html').read()
+          d=json.loads(re.search(r'<script type="application/json" id="source-data">(.*?)</script>',html,re.S)[1])
+          url='https://raw.githubusercontent.com/Ventusltd/grid-constraints/09d938cce0ddfe2cbdd632b68f0a8cd054da15b5/reports/ukpn/20261209T132432Z-profile.json'
+          with urllib.request.urlopen(url,timeout=30) as r: p=json.load(r)
+          m,h=p['profiles']
+          assert d['history']['months']==h['timestamps']['start_time_utc']['monthly_rows']
+          assert d['history']['voltage']==h['categories']['constraint_voltage_kv']
+          assert sum(d['history']['months'].values())==sum(d['history']['voltage'].values())==h['rows']==41981
+          assert d['meter']['rows']==m['rows']==258
+          assert d['meter']['breaches']==m['categories']['breach_flag']['Y']==1
+          assert d['meter']['nonBreaches']==m['categories']['breach_flag']['N']==257
+          assert d['history']['events']==h['keys'][0]['distinct_complete_keys']==32819
+          print('Pinned data audit matches dashboard')
+          PY
+          mkdir -p "$RUNNER_TEMP/gc50-site"
+          cp index.html "$RUNNER_TEMP/gc50-site/index.html"
+          touch "$RUNNER_TEMP/gc50-site/.nojekyll"
+          sha256sum index.html
+      - name: Inspect existing Pages configuration
+        uses: actions/configure-pages@v5
+      - name: Upload public dashboard only
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/gc50-site
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify exact public dashboard bytes
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          test -n "$PAGE_URL"
+          for attempt in $(seq 1 18); do
+            code=$(curl --silent --show-error --location --max-time 15 -o "$RUNNER_TEMP/served.html" -w '%{http_code}' "${PAGE_URL%/}/?release=$GITHUB_SHA" || true)
+            echo "Attempt $attempt: HTTP $code"
+            if [ "$code" = 200 ] && cmp -s index.html "$RUNNER_TEMP/served.html"; then
+              sha256sum index.html "$RUNNER_TEMP/served.html"
+              echo "Exact served bytes PASS: $PAGE_URL"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
