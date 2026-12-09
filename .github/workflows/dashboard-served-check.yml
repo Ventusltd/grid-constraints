@@ -1,0 +1,26 @@
+name: Verify public Grid Constraints dashboard
+on:
+  push:
+    branches: [engineering/gc50-dashboard-served-check]
+permissions:
+  contents: read
+jobs:
+  served:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact public HTML
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            code=$(curl --silent --show-error --location --max-time 20 -o /tmp/served.html -w '%{http_code}' 'https://ventusltd.github.io/grid-constraints/?release=751afb1' || true)
+            echo "Attempt $attempt: HTTP $code"
+            if [ "$code" = 200 ] && cmp -s index.html /tmp/served.html; then
+              sha256sum index.html /tmp/served.html
+              echo "Exact served bytes PASS"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
